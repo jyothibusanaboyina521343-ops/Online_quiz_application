@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Online Quiz Application</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>🎓 Online Quiz Application</h1>
+
+        <h2>Welcome to the Quiz Portal!</h2>
+
+        <p style="text-align: center;">
+            Test your knowledge and improve your skills.
+        </p>
+
+        <br>
+
+        <div style="text-align: center;">
+
+            <a href="/login">
+                <button>Login</button>
+            </a>
+
+            &nbsp;&nbsp;
+
+            <a href="/register">
+                <button>Register</button>
+            </a>
+
+            <br><br>
+
+            <a href="/quiz">
+                <button>Start Quiz</button>
+            </a>
+
+            <br><br>
+
+            <a href="/results">
+                <button>View My Results</button>
+            </a>
+
+            <br><br>
+
+            <a href="/logout">
+                <button>Logout</button>
+            </a>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Registration</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>🎓 Online Quiz Application</h1>
+
+        <h2>Student Registration</h2>
+
+        <form method="POST">
+
+            <label>Username:</label>
+
+            <input type="text"
+                   name="username"
+                   placeholder="Create a username"
+                   required>
+
+            <br><br>
+
+            <label>Password:</label>
+
+            <input type="password"
+                   name="password"
+                   placeholder="Create a password"
+                   required>
+
+            <br><br>
+
+            <div style="text-align: center;">
+
+                <button type="submit">
+                    Register
+                </button>
+
+            </div>
+
+        </form>
+
+        <br>
+
+        <div style="text-align: center;">
+
+            <p>Already have an account?</p>
+
+            <a href="/login">
+                Login here
+            </a>
+
+            <br><br>
+
+            <a href="/">
+                ← Back to Home
+            </a>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>🎓 Online Quiz Application</h1>
+
+        <h2>👨‍💻 Admin Dashboard</h2>
+
+        <p style="text-align: center;">
+            Manage Quiz Questions
+        </p>
+
+        <hr>
+
+        <!-- ADD QUESTION -->
+
+        <h3>➕ Add New Question</h3>
+
+        <form method="POST" action="/admin/add">
+
+            <label>Question:</label>
+
+            <input type="text"
+                   name="question"
+                   placeholder="Enter question"
+                   required>
+
+            <br><br>
+
+            <label>Option 1:</label>
+
+            <input type="text"
+                   name="option1"
+                   placeholder="Enter option 1"
+                   required>
+
+            <br><br>
+
+            <label>Option 2:</label>
+
+            <input type="text"
+                   name="option2"
+                   placeholder="Enter option 2"
+                   required>
+
+            <br><br>
+
+            <label>Option 3:</label>
+
+            <input type="text"
+                   name="option3"
+                   placeholder="Enter option 3"
+                   required>
+
+            <br><br>
+
+            <label>Option 4:</label>
+
+            <input type="text"
+                   name="option4"
+                   placeholder="Enter option 4"
+                   required>
+
+            <br><br>
+
+            <label>Correct Answer:</label>
+
+            <input type="text"
+                   name="answer"
+                   placeholder="Enter correct answer"
+                   required>
+
+            <br><br>
+
+            <div style="text-align: center;">
+
+                <button type="submit">
+                    Add Question
+                </button>
+
+            </div>
+
+        </form>
+
+        <hr>
+
+        <!-- EXISTING QUESTIONS -->
+
+        <h3>📋 Existing Questions</h3>
+
+        {% if questions %}
+
+            {% for question in questions %}
+
+                <div class="option">
+
+                    <p>
+                        <strong>
+                            {{ loop.index }}. {{ question[1] }}
+                        </strong>
+                    </p>
+
+                    <p>
+                        A. {{ question[2] }}
+                    </p>
+
+                    <p>
+                        B. {{ question[3] }}
+                    </p>
+
+                    <p>
+                        C. {{ question[4] }}
+                    </p>
+
+                    <p>
+                        D. {{ question[5] }}
+                    </p>
+
+                    <p>
+                        <strong>Correct Answer:</strong>
+                        {{ question[6] }}
+                    </p>
+
+                    <a href="/admin/delete/{{ question[0] }}"
+                       onclick="return confirm('Are you sure you want to delete this question?');">
+
+                        <button type="button">
+                            🗑️ Delete
+                        </button>
+
+                    </a>
+
+                </div>
+
+                <br>
+
+            {% endfor %}
+
+        {% else %}
+
+            <p style="text-align: center;">
+                No questions available.
+            </p>
+
+        {% endif %}
+
+        <br>
+
+        <!-- NAVIGATION -->
+
+        <div style="text-align: center;">
+
+            <a href="/quiz">
+                <button type="button">
+                    🧠 Go to Quiz
+                </button>
+            </a>
+
+            <br><br>
+
+            <a href="/">
+                <button type="button">
+                    🏠 Home
+                </button>
+            </a>
+
+            <br><br>
+
+            <a href="/logout">
+                <button type="button">
+                    🚪 Logout
+                </button>
+            </a>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

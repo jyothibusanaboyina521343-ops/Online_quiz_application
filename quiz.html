@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Online Quiz</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>🎓 Online Quiz Application</h1>
+
+        <h2>📝 Test Your Knowledge</h2>
+
+        <p style="text-align: center;">
+            Choose the correct answer for each question.
+        </p>
+
+        <form method="POST">
+
+            {% for question in questions %}
+
+                <div style="margin-bottom: 30px;">
+
+                    <h3>
+                        {{ loop.index }}. {{ question[1] }}
+                    </h3>
+
+                    <label class="option">
+                        <input type="radio"
+                               name="question_{{ question[0] }}"
+                               value="{{ question[2] }}"
+                               required>
+                        {{ question[2] }}
+                    </label>
+
+                    <label class="option">
+                        <input type="radio"
+                               name="question_{{ question[0] }}"
+                               value="{{ question[3] }}">
+                        {{ question[3] }}
+                    </label>
+
+                    <label class="option">
+                        <input type="radio"
+                               name="question_{{ question[0] }}"
+                               value="{{ question[4] }}">
+                        {{ question[4] }}
+                    </label>
+
+                    <label class="option">
+                        <input type="radio"
+                               name="question_{{ question[0] }}"
+                               value="{{ question[5] }}">
+                        {{ question[5] }}
+                    </label>
+
+                </div>
+
+            {% endfor %}
+
+            <div style="text-align: center;">
+
+                <button type="submit">
+                    Submit Quiz
+                </button>
+
+            </div>
+
+        </form>
+
+        <br>
+
+        <div style="text-align: center;">
+
+            <a href="/">
+                ← Back to Home
+            </a>
+
+        </div>
+
+    </div>
+
+</body>
+</html>
